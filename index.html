@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>📊 Ageing Retention Dashboard</title><style>body{font-family:system-ui,sans-serif;background:#0b1220;color:#e8eef7;margin:0;padding:24px}h1{color:#7dd3fc}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.card{background:#131c2e;border:1px solid #24334d;border-radius:14px;padding:18px}label{display:block;font-size:13px;color:#9fb3c8;margin-top:10px}input,select{width:100%;padding:9px;border-radius:8px;border:1px solid #33465f;background:#0b1220;color:#fff;box-sizing:border-box}button{margin-top:14px;background:#0284c7;color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:600}.out{margin-top:12px;font-size:18px;color:#4ade80;font-weight:700}canvas{width:100%;height:200px;background:#0b1220;border-radius:10px;margin-top:10px}a{color:#7dd3fc}</style></head><body><h1>📊 Ageing Retention Dashboard</h1><p>By <b>SURJETH KUMAR S V</b> · <a href="https://surjeth-boxy.pages.dev/">My Portfolio</a></p><div class="grid"><div class="card"><h3>Before / After Ageing (ASTM D573)</h3>
+<label>Tensile unaged (MPa)</label><input id="tu" type="number" value="17.09" step="0.01">
+<label>Tensile aged (MPa)</label><input id="ta" type="number" value="16.38" step="0.01">
+<label>Tear unaged (N/mm)</label><input id="ru" type="number" value="66.3" step="0.1">
+<label>Tear aged (N/mm)</label><input id="ra" type="number" value="60.4" step="0.1">
+<label>Elongation unaged (%)</label><input id="eu" type="number" value="504">
+<label>Elongation aged (%)</label><input id="ea" type="number" value="310">
+<button onclick="calc()">Check Retention</button><div class="out" id="out"></div></div>
+<div class="card"><h3>Retention vs ISO 17357-1 (80%)</h3><canvas id="c" width="560" height="200"></canvas></div></div><script>const v=id=>parseFloat(document.getElementById(id).value);
+function calc(){const r=[['Tensile',100*v('ta')/v('tu')],['Tear',100*v('ra')/v('ru')],['Elong.',100*v('ea')/v('eu')]];
+const c=document.getElementById('c'),x=c.getContext('2d');x.clearRect(0,0,560,200);
+x.strokeStyle='#f87171';x.setLineDash([6,4]);x.beginPath();x.moveTo(0,190-0.8*170);x.lineTo(560,190-0.8*170);x.stroke();x.setLineDash([]);
+r.forEach((d,i)=>{x.fillStyle=d[1]>=80?'#4ade80':'#fbbf24';const h=d[1]/100*170;x.fillRect(70+i*170,190-h,90,h);
+x.fillStyle='#e8eef7';x.font='14px system-ui';x.fillText(d[0]+' '+d[1].toFixed(1)+'%',60+i*170,198);});
+document.getElementById('out').textContent=r[0][1]>=80?'✅ Tensile PASS vs ISO 17357-1 80% requirement':'❌ Below ISO requirement';}
+calc();</script></body></html>
